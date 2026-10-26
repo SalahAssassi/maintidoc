@@ -218,3 +218,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# --- Projet MaintiDoc ---
+.env
+data/raw/*
+data/processed/*
+!data/**/.gitkeep
+*.pdf
+models/
+.vscode/

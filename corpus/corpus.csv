@@ -1,0 +1,6 @@
+doc_id,titre,famille,equipement,version,langue,source,licence,niveau_acces,fichier
+T000,"Attention Is All You Need",test,transformer,2017,en,https://arxiv.org/abs/1706.03762,fourni_par_enseignant,public,test/T000.pdf
+P001,"Improving Pumping System Performance: A Sourcebook for Industry",pompe,systeme_de_pompage,2e edition,en,https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf,domaine_public_us_gov,public,pompes/P001.pdf
+P002,"Grundfos SB - Notice d'installation et de fonctionnement",pompe,pompe_immergee_SB,a completer,fr,https://www.motralec.com/public/fichiers/docs/Grundfos-SB.pdf,doc_constructeur_diffusion_publique,technicien,pompes/P002.pdf
+P003,"KSB Etanorm RX - Notice de service et de montage",pompe,pompe_centrifuge_etanorm,a completer,fr,https://www.motralec.com/public/fichiers/docs/Ksb-ETANORM-RX.pdf,doc_constructeur_diffusion_publique,technicien,pompes/P003.pdf
+C001,"Improving Compressed Air System Performance: A Sourcebook for Industry",compresseur,systeme_air_comprime,v3 2016,en,https://www.energy.gov/sites/prod/files/2016/03/f30/Improving%20Compressed%20Air%20Sourcebook%20version%203.pdf,domaine_public_us_gov,public,compresseurs/C001.pdf

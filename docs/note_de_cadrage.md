@@ -5,7 +5,7 @@
 | Projet | Projet intégrateur d'IA générative multimodale et agentique |
 | Auteur | Salah Eddine El Assassi — 5IIR, groupe G1, site CFC (EMSI) |
 | Encadrant | Pr. Mohamed Youssfi |
-| Version | 0.1 — 27 octobre 2026 (fin de la phase 0) |
+| Version | 0.2 — 4 novembre 2026 (fin de la phase 0) |
 | Dépôt | https://github.com/SalahAssassi/maintidoc |
 
 ---
@@ -191,11 +191,12 @@ Chaque version est marquée par un tag Git (`v1.0` à `v4.0`) et accompagnée d'
 ## 10. Points ouverts
 
 1. **Base vectorielle.** Le cahier des charges de la partie I impose PGVector ; la feuille de route mentionne Qdrant (L1.3). Le choix retenu est PGVector, Qdrant étant prévu dans `docker-compose.yml` et activable par la variable `VECTOR_BACKEND`. À confirmer avec l'encadrant.
-2. **Niveaux d'accès du corpus.** La répartition `public` / `technicien` / `chef_equipe` est à finaliser après relecture des notices.
+2. **Niveaux d'accès du corpus.** La répartition initiale est validée pour la V1 : 22 documents `public`, 8 `technicien` et 2 `chef_equipe`. Elle pourra être ajustée ultérieurement si l'évaluation des contrôles d'accès le justifie.
 3. **Taille des modèles.** Le passage au LLM 7B sera décidé après mesure des latences à chaud.
 
 ## Historique du document
 
 | Version | Date | Modification |
 |---|---|---|
-| 0.1 | 27/10/2026 | Création à l'issue de la phase 0 |
+| 0.1 | 27/10/2026 | Création initiale de la note de cadrage |
+| 0.2 | 04/11/2026 | Finalisation du corpus et clôture de la phase 0 |

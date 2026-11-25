@@ -22,6 +22,11 @@ class Settings(BaseSettings):
     embed_model: str = "bge-m3"
     embed_dim: int = 1024
 
+    # API : clés au format "cle:utilisateur:role" séparées par des virgules.
+    # Exemple : API_KEYS=cle-tech-123:ali:technicien,cle-chef-456:sara:chef_equipe
+    # Les rôles sont attribués ICI, côté serveur : le client ne choisit jamais son rôle.
+    api_keys: str = ""
+
     @property
     def postgres_dsn(self) -> str:
         return (
@@ -30,4 +35,4 @@ class Settings(BaseSettings):
         )
 
 
-settings = Settings()
+settings = Settings()

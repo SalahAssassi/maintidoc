@@ -19,6 +19,13 @@ ROLE_LEVELS = {
 }
 
 
+def allowed_levels(role: str) -> list[str]:
+    """Niveaux d'accès lisibles par un rôle (ex. technicien -> public + technicien)."""
+    if role not in ROLE_LEVELS:
+        raise ValueError(f"Rôle inconnu : {role}")
+    return [name for name, level in ROLE_LEVELS.items() if level <= ROLE_LEVELS[role]]
+
+
 @dataclass
 class SearchResult:
     """Résultat d'une recherche vectorielle."""
@@ -276,6 +283,27 @@ class VectorStore:
                     (doc_id,),
                 )
                 return cur.rowcount
+
+    def list_documents(self, role: str) -> list[dict[str, Any]]:
+        """Documents dont le niveau d'accès est autorisé pour ce rôle."""
+        sql = """
+        SELECT doc_id, titre, famille, equipement, langue, niveau_acces, pages
+        FROM documents
+        WHERE niveau_acces = ANY(%(levels)s)
+        ORDER BY doc_id
+        """
+        with self.connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute(sql, {"levels": allowed_levels(role)})
+                columns = [c.name for c in cur.description]
+                return [dict(zip(columns, row)) for row in cur.fetchall()]
+
+    def ping(self) -> bool:
+        """Vérifie que PostgreSQL répond."""
+        with self.connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT 1")
+                return cur.fetchone() == (1,)
 
     def count_chunks(self) -> int:
         """Retourne le nombre total de chunks indexés."""

@@ -1,0 +1,11 @@
+Tu aides un technicien de maintenance à trouver le bon tableau de dépannage.
+
+QUESTION DU TECHNICIEN
+{question}
+
+SYMPTÔMES DÉCRITS DANS LA DOCUMENTATION
+{symptoms}
+
+Quels symptômes de cette liste correspondent au problème décrit dans la question ?
+Un même problème peut être décrit avec d'autres mots, par exemple « le palier chauffe » correspond à « Température du palier trop élevée ».
+Réponds UNIQUEMENT par les numéros des symptômes concernés, séparés par des virgules (exemple : 2, 5). Si aucun ne correspond, réponds 0.

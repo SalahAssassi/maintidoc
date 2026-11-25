@@ -1,0 +1,13 @@
+Tu aides un technicien de maintenance à trouver le bon tableau de dépannage.
+
+QUESTION DU TECHNICIEN
+{question}
+
+SYMPTÔMES DÉCRITS DANS LA DOCUMENTATION
+(classés du plus probable au moins probable)
+{symptoms}
+
+Quels symptômes de cette liste décrivent le problème du technicien ?
+Le technicien utilise souvent d'autres mots que la documentation : par exemple « le palier chauffe » correspond à « Température du palier trop élevée », « ça fuit » correspond à un symptôme de fuite.
+Choisis entre 1 et 3 numéros.
+Réponds UNIQUEMENT par les numéros, séparés par des virgules (exemple : 2, 5).

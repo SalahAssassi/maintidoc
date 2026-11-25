@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+import numpy as np
 import psycopg
 from pgvector.psycopg import register_vector
 
@@ -185,21 +186,28 @@ class VectorStore:
         embedding: list[float],
         role: str,
         limit: int = 5,
+        doc_id: str | None = None,
     ) -> list[SearchResult]:
         """
-        Recherche les chunks les plus proches en filtrant
-        les documents selon le rôle de l'utilisateur.
+        Recherche les chunks les plus proches de l'embedding.
+
+        - filtre les chunks selon le rôle de l'utilisateur ;
+        - limite éventuellement la recherche à un seul document (doc_id).
         """
         if role not in ROLE_LEVELS:
-            raise ValueError(
-                f"Rôle inconnu : {role}"
-            )
+            raise ValueError(f"Rôle inconnu : {role}")
+        if limit < 1:
+            raise ValueError("limit doit être supérieur à 0.")
 
         allowed_roles = [
             name
             for name, level in ROLE_LEVELS.items()
             if level <= ROLE_LEVELS[role]
         ]
+
+        # pgvector attend un vecteur numpy float32 : une liste Python
+        # serait envoyée comme double precision[] et <=> échouerait.
+        query_vector = np.asarray(embedding, dtype=np.float32)
 
         sql = """
         SELECT
@@ -217,17 +225,20 @@ class VectorStore:
             embedding <=> %(embedding)s AS distance
         FROM chunks
         WHERE niveau_acces = ANY(%(allowed_roles)s)
+          AND (%(doc_id)s::text IS NULL OR doc_id = %(doc_id)s)
         ORDER BY embedding <=> %(embedding)s
         LIMIT %(limit)s
         """
 
         params = {
-            "embedding": embedding,
+            "embedding": query_vector,
             "allowed_roles": allowed_roles,
+            "doc_id": doc_id,
             "limit": limit,
         }
 
         with self.connect() as conn:
+            register_vector(conn)
             with conn.cursor() as cur:
                 cur.execute(sql, params)
                 rows = cur.fetchall()

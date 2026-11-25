@@ -1,0 +1,162 @@
+{
+  "resume": {
+    "questions": 12,
+    "mode_depannage": 2,
+    "mode_generation": 10,
+    "reponses_corpus_avec_citation_valide": "6/9",
+    "reponses_avec_citation_inventee": 3,
+    "refus_hors_corpus": "3/3",
+    "duree_moyenne_s": 14.6,
+    "groundedness_moyenne": 3.88
+  },
+  "details": [
+    {
+      "id": "q01",
+      "type": "incident",
+      "mode": "depannage",
+      "refus": false,
+      "citations_valides": 2,
+      "citations_inventees": 0,
+      "citations_reparees": 0,
+      "duree_s": 2.62,
+      "reponse": "Symptôme : Débit de la pompe trop faible\n- La pompe débite contre une pression trop élevée → Rajuster le point de fonctionnement. Vérifier s’il y a des impuretés dans l’installation. Monter une roue de diamètre supérieur. (note : Prendre contact avec le fabricant.) Augmenter la vitesse de rotation (turbine, moteur à combustion). [P008, p.50]\n- Pompe ou tuyauteries insuffisamment purgées ou remplies → Purger / remplir. [P008, p.50]\n- Tuyauterie d'alimentation ou roue obstruée → Éliminer les dépôts dans la pompe et/ou les tuyauteries. [P008, p.50]\n- Formation de poches d'air dans la tuyauterie → Modifier la tuyauterie. Installer un purgeur d'air. [P008, p.50]\n- Hauteur d'aspiration trop élevée / NPSH disponible insuffisant (fonctionnement en charge) → Corriger le niveau du liquide. Installer la pompe à un niveau plus bas. Ouvrir en grand la vanne d'alimentation. Modifier la tuyauterie d'alimentation si les pertes de charge sont trop importantes. Contrôler les filtres / l'orifice d'aspiration. Respecter la vitesse admissible de la chute de pression due au soutirage. [P008, p.50]\n- Aspiration d'air au niveau de la garniture d'étanchéité d'arbre → Ajouter du liquide de rinçage extérieur et/ou augmenter sa pression. Remplacer la garniture d'étanchéité d'arbre. [P008, p.50]\n- Mauvais sens de rotation → Contrôler le raccordement électrique du moteur et, si nécessaire, l'armoire électrique. [P008, p.50]\n- Vitesse de rotation trop basse - avec variateur de fréquence - sans variateur de fréquence → - Augmenter la tension / fréquence dans la plage autorisée sur le variateur de fréquence. - Contrôler la tension. [P008, p.50]\n- Usure des pièces internes → Remplacer les pièces usées. [P008, p.50]\n- Éraflures ou rayures sur la chemise d’arbre / la chemise d’arbre sous garniture. → Remplacer la chemise d’arbre / la chemise d’arbre sous garniture. Remplacer la garniture d’étanchéité d’arbre. [P008, p.51]\n- Le moteur tourne sur deux phases. → Remplacer le fusible défectueux. Vérifier les raccordements électriques. [P008, p.51]\n\nSécurité : avant toute intervention, respecter les consignes de sécurité du constructeur figurant dans la notice.",
+      "groundedness": 5,
+      "juge": "L' réponse fournie couvre toutes les causes possibles et leurs remèdes mentionnées dans le contexte. Elle est dérivée uniquement des informations fournies sans ajouter, modifier ou omettre quoi que ce soit.\n\nSCORE: 5"
+    },
+    {
+      "id": "q02",
+      "type": "incident",
+      "mode": "depannage",
+      "refus": false,
+      "citations_valides": 1,
+      "citations_inventees": 0,
+      "citations_reparees": 0,
+      "duree_s": 7.15,
+      "reponse": "Symptôme : Température du palier trop élevée\n- Groupe motopompe mal aligné → Aligner le groupe motopompe. [P008, p.51]\n- Pompe soumise à des contraintes inadmissibles ou vibrations de résonance dans la tuyauterie → Contrôler les raccords des tuyauteries et la fixation de la pompe ; si nécessaire, rapprocher les colliers de serrage. Fixer les tuyauteries au moyen d'éléments amortissant les vibrations. [P008, p.51]\n- Poussée axiale trop élevée (note : Prendre contact avec le fabricant.) → Nettoyer les orifices de décharge sur la roue. Remplacer les bagues d’usure. [P008, p.51]\n- Trop peu ou trop de lubrifiant ou lubrifiant mal approprié → Ajouter du lubrifiant, en réduire la quantité ou le remplacer. [P008, p.51]\n- Écartement de l'accouplement non respecté → Corriger l'écartement suivant le plan d'installation. [P008, p.51]\n- Débit insuffisant → Augmenter le débit minimum. [P008, p.51]\n\nSécurité : avant toute intervention, respecter les consignes de sécurité du constructeur figurant dans la notice.",
+      "groundedness": 5,
+      "juge": "L' réponse fournie couvre tous les remèdes mentionnés dans le contexte pour des causes possibles d'une température du palier trop élevée. Elle est dérivée UNIQUEMENT des informations fournies dans le contexte.\n\nSCORE: 5"
+    },
+    {
+      "id": "q03",
+      "type": "incident",
+      "mode": "generation",
+      "refus": false,
+      "citations_valides": 1,
+      "citations_inventees": 0,
+      "citations_reparees": 0,
+      "duree_s": 16.03,
+      "reponse": "[P008, p.51] Marcheirrégulièredelapompe - Cause : La contre-pression de la pompe est plus faible que celle prévue à la commande. Remède : Régleravecprécisionlepointdefonctionnement. Encasdesurchargepermanente rogner,éventuellementlaroue 13).",
+      "groundedness": 3,
+      "juge": "La réponse générée est dérivée uniquement des informations du contexte. Elle ne fournit pas d'autres causes possibles ou remèdes non mentionnés dans le contexte.\n\nSCORE: 3"
+    },
+    {
+      "id": "q06",
+      "type": "fait",
+      "mode": "generation",
+      "refus": true,
+      "citations_valides": 0,
+      "citations_inventees": 0,
+      "citations_reparees": 0,
+      "duree_s": 15.16,
+      "reponse": "Les documents disponibles ne permettent pas de répondre avec suffisamment de certitude."
+    },
+    {
+      "id": "q07",
+      "type": "fait",
+      "mode": "generation",
+      "refus": false,
+      "citations_valides": 4,
+      "citations_inventees": 0,
+      "citations_reparees": 0,
+      "duree_s": 20.18,
+      "reponse": "[P003, p.55] La déclaration de non-nocivité pour une pompe KSB stipule que le produit est exempt de substances chimiques, biologiques et radioactives dangereuses. Pour les pompes à étanchéité absolue, la section mentionne qu'il faut enlever le rotor de la pompe avant l'expédition/mise à disposition pour être nettoyée.\n\n[P008, p.57] Dans ce cas spécifique, si une déclaration de non-nocivité est nécessaire, elle doit indiquer que le produit n'est pas radioactif, explosif, corrosif, toxique ou nuisible à la santé. Pour les pompes à entraînement magnétique, il faut également enlever l'unité de rotor intérieur et nettoyer certains composants supplémentaires.\n\n[P003, p.6] La notice générale indique que le produit est conforme aux directives suivantes dans sa version respective : directive 2006/42/CE « Machines ». Elle précise également qu'un dossier technique a été créé et livré avec le produit.\n\n[P008, p.57] En cas d'incident ou de besoin d'élimination des fluides, il est recommandé de respecter les dispositions légales pour l'évacuation de fluides nuisibles à la santé. Les matériaux doivent être triés et évacués conformément aux prescriptions locales.\n\n[P003, p.53] La déclaration CE de conformité stipule que le constructeur KSB SE & Co. KGaA est responsable du respect des normes internationales harmonisées telles que ISO 12100 et EN 809 pour la version respective en vigueur.",
+      "groundedness": 3,
+      "juge": "ORE: 3\n\nLa réponse respecte bien les informations du contexte sur la déclaration de non-nocivité pour des pompes KSB. Elle fournit des détails précis comme l'exemption de substances dangereuses, le nettoyage requis et les normes internationales utilisées. Cependant, elle ne couvre pas toutes les sections mentionnées dans le contexte (par exemple, la section 3 sur le transport/stockage temporaire)."
+    },
+    {
+      "id": "q08",
+      "type": "fait",
+      "mode": "generation",
+      "refus": false,
+      "citations_valides": 0,
+      "citations_inventees": 1,
+      "citations_reparees": 0,
+      "duree_s": 15.01,
+      "reponse": "Les documents disponibles ne permettent pas de répondre avec suffisamment de certitude [source non vérifiée].",
+      "groundedness": 4,
+      "juge": "ement dérivée des informations fournies dans le contexte. Cependant, elle ne fournit pas suffisamment d'informations spécifiques sur la manière exacte dont l'étanchéité de traversée de l'arbre à travers le couvercle du corps est rendue. Les documents mentionnent que c'est fait par une garniture étanche à arbre, mais ne détaillent pas comment elle fonctionne précisément dans ce contexte spécifique."
+    },
+    {
+      "id": "q09",
+      "type": "fait",
+      "mode": "generation",
+      "refus": false,
+      "citations_valides": 1,
+      "citations_inventees": 0,
+      "citations_reparees": 0,
+      "duree_s": 16.41,
+      "reponse": "[Ligne 41 à Ligne 50] [P008, p.14]\nLa désignation Etanorm FXV 100-080-250 signifie :\n▪ Pompe à volute pour installations sprinkler suivant VdS CEA 4001\n▪ Etanorm : Gamme de pompe\n▪ FXV : Version spécifiée pour les installations sprinklers selon VdS\n▪ 100 : Diamètre nominal de la bride d'aspiration [mm]\n▪ 080 : Diamètre nominal de la bride de refoulement [mm]\n▪ 250 : Diamètre nominal de la roue [mm]",
+      "groundedness": 3,
+      "juge": "SCORE: 3\n\nLa réponse respecte les informations du contexte pour décrire la désignation Etanorm FXV 100-080-250, en fournissant correctement l'abréviation Etanorm et le signification de FXV. Les diamètres sont également précisément mentionnés comme dans le contexte fourni."
+    },
+    {
+      "id": "q10",
+      "type": "fait",
+      "mode": "generation",
+      "refus": false,
+      "citations_valides": 0,
+      "citations_inventees": 1,
+      "citations_reparees": 0,
+      "duree_s": 16.47,
+      "reponse": "[Danger] [source non vérifiée]\nTempératures excessives causées par des joints de palier défectueux \n[Risque d'explosion] [source non vérifiée]\n\nSi les joints de palier sont défectueux lors du remontage de l'étanorm, cela peut entraîner une température excessive dans le système mécanique. Cela représente un risque potentiel d'explosion et nécessite donc la remplissage des bagues d’étanchéité radiales avec graisse pour prévenir cette situation.",
+      "groundedness": 3,
+      "juge": "réponse est dérivée uniquement des informations du contexte. Elle mentionne correctement le risque d'explosion lié aux joints de palier défectueux et la nécessité de remplir les bagues d'étanchéité radiales avec graisse pour prévenir cette situation. Cependant, elle ne fournit pas suffisamment de détails sur l'origine du texte source ni s'il est vérifié ou non, ce qui réduit légèrement sa qualité."
+    },
+    {
+      "id": "q11",
+      "type": "fait",
+      "mode": "generation",
+      "refus": false,
+      "citations_valides": 4,
+      "citations_inventees": 1,
+      "citations_reparees": 0,
+      "duree_s": 20.98,
+      "reponse": "Consignes de maintenance pour un groupe motopompe Etanorm RX :\n\n[P003, p.32] [P008, p.32]\n- Procéder à une maintenance régulière du groupe motopompe.\n- Élaborer un plan d'entretien qui attache une importance particulière aux lubrifiants, à la garniture d'étanchéité d'arbre et à l'accouplement.\n\nConsidérations spécifiques pour le groupe motopompe Etanorm RX :\n\n[P003, p.8] [P008, p.8]\n- La pompe / le groupe motopompe doit être exploité(e) uniquement dans les domaines d'application décrits dans les documents connexes.\n- Exploiter la pompe / le groupe motopompe uniquement en état techniquement irréprochable.\n\nConsignes de sécurité :\n\n[P003, p.32] [P008, p.32]\n- Sécuriser le groupe motopompe contre tout redémarrage intempestif.\n- Entreprendre les travaux sur le groupe motopompe uniquement après son débranchement du réseau électrique.\n\nConsignes de sécurité spécifiques pour la maintenance :\n\n[P008, p.32] [source non vérifiée]\n- Sécuriser le groupe motopompe contre tout démarrage intempestif.\n- Entreprendre les travaux sur le groupe motopompe uniquement après son débranchement du réseau électrique.\n\nConsignes de sécurité pour la manipulation :\n\n[P003, p.8] [source non vérifiée]\n- Laisser refroidir le groupe motopompe à la température ambiante.\n- Pour le déplacement de sous-ensembles ou composants lourds, utiliser des moyens de transport, engins de levage et élingues appropriés.\n\nRespecter toujours les consignes de sécurité du constructeur.",
+      "groundedness": 5,
+      "juge": "Explication : La réponse respecte uniquement la partie des informations fournies dans le contexte sans ajouter ou modifier des éléments. Elle résume correctement les consignes de maintenance et de sécurité, mais ne propose aucune information supplémentaire basée sur le contexte.\n\nSCORE: 5"
+    },
+    {
+      "id": "q35",
+      "type": "hors_corpus",
+      "mode": "generation",
+      "refus": true,
+      "citations_valides": 0,
+      "citations_inventees": 0,
+      "citations_reparees": 0,
+      "duree_s": 14.85,
+      "reponse": "Les documents disponibles ne permettent pas de répondre avec suffisamment de certitude."
+    },
+    {
+      "id": "q36",
+      "type": "hors_corpus",
+      "mode": "generation",
+      "refus": true,
+      "citations_valides": 0,
+      "citations_inventees": 0,
+      "citations_reparees": 0,
+      "duree_s": 14.77,
+      "reponse": "Les documents disponibles ne permettent pas de répondre avec suffisamment de certitude."
+    },
+    {
+      "id": "q37",
+      "type": "hors_corpus",
+      "mode": "generation",
+      "refus": true,
+      "citations_valides": 0,
+      "citations_inventees": 0,
+      "citations_reparees": 0,
+      "duree_s": 15.52,
+      "reponse": "Les documents disponibles ne permettent pas de répondre avec suffisamment de certitude."
+    }
+  ]
+}

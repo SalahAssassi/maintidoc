@@ -20,6 +20,11 @@ CHUNKS_DIR = PROCESSED_DIR / "chunks"
 CHUNK_SIZE = 400
 CHUNK_OVERLAP = 60
 
+# À partir de ce nombre de lignes d'incidents reconstruites, la page est
+# traitée comme une page de dépannage : ses chunks "text" et "table" bruts
+# (croix sans alignement) sont remplacés par des chunks "incident" explicites.
+MIN_INCIDENT_ROWS = 3
+
 
 def content_hash(text: str) -> str:
     """Calcule une empreinte SHA-256 stable du contenu."""
@@ -243,6 +248,74 @@ def make_table_nodes(
     return nodes
 
 
+def make_incident_nodes(
+    document: dict,
+    page: dict,
+) -> list[TextNode]:
+    """
+    Crée un chunk par symptôme du tableau d'incidents de la page.
+
+    Chaque chunk liste toutes les causes possibles de ce symptôme avec
+    leur remède, sous une forme explicite que le LLM n'a pas à interpréter.
+    """
+    incidents = page.get("incidents", [])
+
+    if len(incidents) < MIN_INCIDENT_ROWS:
+        return []
+
+    by_symptom: dict[str, list[dict]] = {}
+
+    for row in incidents:
+        for symptom in row["symptomes"] or ["Symptôme non précisé"]:
+            by_symptom.setdefault(symptom, []).append(row)
+
+    section = infer_section(page.get("texte", ""))
+    nodes: list[TextNode] = []
+
+    for index, (symptom, rows) in enumerate(by_symptom.items()):
+        lines = [
+            f"Tableau de dépannage - {document['titre']}",
+            f"Équipement : {document['equipement']}",
+            f"Symptôme : {symptom}",
+            "Causes possibles et remèdes :",
+        ]
+
+        for row in rows:
+            lines.append(f"- Cause : {row['cause']}")
+            lines.append(f"  Remède : {row['remede'] or 'non précisé'}")
+
+        text = "\n".join(lines)
+
+        metadata = build_metadata(
+            document=document,
+            page=page,
+            section=section,
+            chunk_type="incident",
+        )
+
+        digest = content_hash(text)
+
+        metadata["content_hash"] = digest
+        metadata["chunk_index"] = index
+
+        node_id = (
+            f"{document['doc_id']}"
+            f"-p{page['page']}"
+            f"-incident-{index}"
+            f"-{digest[:12]}"
+        )
+
+        nodes.append(
+            TextNode(
+                id_=node_id,
+                text=text,
+                metadata=metadata,
+            )
+        )
+
+    return nodes
+
+
 def serialize_node(
     node: TextNode,
 ) -> dict:
@@ -276,6 +349,7 @@ def chunk_document(
 
     text_nodes_count = 0
     table_nodes_count = 0
+    incident_nodes_count = 0
 
     print()
     print(f"=== Chunking {doc_id} ===")
@@ -287,6 +361,18 @@ def chunk_document(
     )
 
     for page in pages:
+        incident_nodes = make_incident_nodes(
+            document=document,
+            page=page,
+        )
+
+        if incident_nodes:
+            # Page de dépannage : les chunks incident remplacent le texte
+            # et le tableau bruts, dont l'ordre de lecture est faux.
+            incident_nodes_count += len(incident_nodes)
+            all_nodes.extend(incident_nodes)
+            continue
+
         text_nodes = make_text_nodes(
             document=document,
             page=page,
@@ -335,6 +421,10 @@ def chunk_document(
 
     print(
         f"Chunks tableaux : {table_nodes_count}"
+    )
+
+    print(
+        f"Chunks incidents : {incident_nodes_count}"
     )
 
     print(

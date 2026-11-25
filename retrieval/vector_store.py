@@ -261,6 +261,22 @@ class VectorStore:
             for row in rows
         ]
 
+    def delete_document_chunks(self, doc_id: str) -> int:
+        """
+        Supprime tous les chunks d'un document avant sa ré-indexation.
+
+        Sans cette étape, des chunks devenus obsolètes (ancien découpage)
+        resteraient en base, car l'upsert ne remplace que les contenus
+        identiques (même content_hash).
+        """
+        with self.connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "DELETE FROM chunks WHERE doc_id = %s",
+                    (doc_id,),
+                )
+                return cur.rowcount
+
     def count_chunks(self) -> int:
         """Retourne le nombre total de chunks indexés."""
         with self.connect() as conn:
@@ -270,4 +286,4 @@ class VectorStore:
                 )
                 row = cur.fetchone()
 
-        return int(row[0]) if row else 0
+        return int(row[0]) if row else 0

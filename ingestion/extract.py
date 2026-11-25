@@ -11,6 +11,7 @@ import pymupdf
 from langdetect import DetectorFactory, LangDetectException, detect
 
 from ingestion.cleaning import clean_text, find_repeated_lines
+from ingestion.incidents import IncidentTableReader
 
 
 DetectorFactory.seed = 0
@@ -183,6 +184,12 @@ def extract_document(doc_id: str) -> Path:
         ignored_language = 0
         unknown_language = 0
         total_tables = 0
+        total_incidents = 0
+
+        # Lit les tableaux d'incidents en matrice (lettres + croix).
+        # Un seul lecteur par document : la légende peut être sur une
+        # page et le tableau se poursuivre sur la suivante.
+        incident_reader = IncidentTableReader()
 
         for page_index, page in enumerate(document):
             page_number = page_index + 1
@@ -198,6 +205,9 @@ def extract_document(doc_id: str) -> Path:
 
             tables = extract_tables(page)
             total_tables += len(tables)
+
+            incidents = incident_reader.read_page(page)
+            total_incidents += len(incidents)
 
             if not cleaned_text and not tables:
                 print(
@@ -232,6 +242,7 @@ def extract_document(doc_id: str) -> Path:
                     "langue": language,
                     "texte": cleaned_text,
                     "tableaux": tables,
+                    "incidents": incidents,
                 }
             )
 
@@ -259,6 +270,7 @@ def extract_document(doc_id: str) -> Path:
                     repeated_lines
                 ),
                 "tableaux": total_tables,
+                "lignes_incidents": total_incidents,
             },
             "pages": pages,
         }
@@ -292,6 +304,9 @@ def extract_document(doc_id: str) -> Path:
         )
         print(
             f"Tableaux détectés : {total_tables}"
+        )
+        print(
+            f"Lignes d'incidents reconstruites : {total_incidents}"
         )
         print(
             "Lignes répétitives détectées : "

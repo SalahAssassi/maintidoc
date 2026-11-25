@@ -236,6 +236,10 @@ def index_document(
     # Étape 1 : document
     store.upsert_document(document)
 
+    # Étape 1 bis : on repart d'une base propre pour ce document
+    deleted = store.delete_document_chunks(doc_id)
+    print(f"Anciens chunks supprimés : {deleted}")
+
     indexed = 0
 
     # Étape 2 : chunks par lots
@@ -440,4 +444,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main()

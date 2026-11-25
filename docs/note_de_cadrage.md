@@ -5,7 +5,7 @@
 | Projet | Projet intégrateur d'IA générative multimodale et agentique |
 | Auteur | Salah Eddine El Assassi — 5IIR, groupe G1, site CFC (EMSI) |
 | Encadrant | Pr. Mohamed Youssfi |
-| Version | 0.2 — 4 novembre 2026 (fin de la phase 0) |
+| Version | 1.0 — 25 novembre 2026 (fin de l'étape 1) |
 | Dépôt | https://github.com/SalahAssassi/maintidoc |
 
 ---
@@ -156,12 +156,12 @@ flowchart TB
 | Élément | Constat |
 |---|---|
 | Poste | Windows, 12 cœurs logiques, environ 16 Go de RAM |
-| GPU | Aucun GPU NVIDIA détecté : inférence sur processeur |
+| GPU | NVIDIA RTX 3050 Laptop, 4 Go de VRAM (pilote réparé le 25/11/2026) : Qwen 3B et BGE-M3 tiennent entièrement sur la carte |
 | Conteneurs | Docker Desktop (WSL2) : PostgreSQL + pgvector |
 | Modèles | Ollama natif sous Windows : `bge-m3`, `qwen2.5:3b-instruct` |
 | Test de fumée (`scripts/smoke_test.py`) | Chaîne embedding → insertion → recherche → génération validée. Question en français, passage anglais retrouvé en tête (distance cosinus 0,181 contre 0,64 et 0,67). Génération : 57 s au premier appel, chargement du modèle compris |
 
-Conséquences : les traitements lourds et ponctuels (description des figures du corpus par le VLM, fine-tuning du reranker) seront exécutés sur un GPU distant gratuit (Google Colab ou Kaggle), et leurs résultats importés. Les latences seront mesurées et rapportées comme résultats observés.
+Conséquences (mise à jour V1) : la génération passe de 88 s sur processeur à 7 à 20 s sur GPU (2,5 à 7 s en mode dépannage). Le VLM 7B ne tiendra pas dans 4 Go : les traitements lourds et ponctuels (description des figures du corpus par le VLM, fine-tuning du reranker) seront exécutés sur un GPU distant gratuit (Google Colab ou Kaggle), et leurs résultats importés. Les latences seront mesurées et rapportées comme résultats observés.
 
 ## 8. Planning et livrables
 
@@ -194,9 +194,17 @@ Chaque version est marquée par un tag Git (`v1.0` à `v4.0`) et accompagnée d'
 2. **Niveaux d'accès du corpus.** La répartition initiale est validée pour la V1 : 22 documents `public`, 8 `technicien` et 2 `chef_equipe`. Elle pourra être ajustée ultérieurement si l'évaluation des contrôles d'accès le justifie.
 3. **Taille des modèles.** Le passage au LLM 7B sera décidé après mesure des latences à chaud.
 
+## 11. Évolutions de l'architecture pendant l'étape 1
+
+- **Lecture géométrique des tableaux de dépannage** (`ingestion/incidents.py`) : les matrices « symptômes × causes » sont relues à partir de la position des mots, puis transformées en un morceau `incident` par symptôme.
+- **Chaîne RAG à deux modes** (`rag/service.py`) : en mode *dépannage*, les symptômes sont choisis par similarité BGE-M3 et le code restitue causes et remèdes mot pour mot ; en mode *génération*, Qwen rédige une réponse dont les citations sont vérifiées, réparées si l'erreur est sans ambiguïté, ou masquées.
+- **Dossier `rag/`** au lieu de `agent/` pour la chaîne V1 ; `agent/` reste réservé au graphe LangGraph de l'étape 3.
+- Résultats et limites : `docs/rapport_tests_v1.md`.
+
 ## Historique du document
 
 | Version | Date | Modification |
 |---|---|---|
 | 0.1 | 27/10/2026 | Création initiale de la note de cadrage |
 | 0.2 | 04/11/2026 | Finalisation du corpus et clôture de la phase 0 |
+| 1.0 | 25/11/2026 | GPU, évolutions de l'architecture de l'étape 1, renvoi au rapport de tests |

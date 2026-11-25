@@ -40,6 +40,8 @@ PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
 GENERATION_PROMPT = PROMPTS_DIR / "rag_v1.txt"
 
 NO_ANSWER = "Les documents disponibles ne permettent pas de répondre avec suffisamment de certitude."
+UNVERIFIED = "[source non vérifiée]"
+TRUNCATED_NOTE = "(Réponse abrégée : la génération a atteint sa longueur maximale.)"
 SAFETY_NOTE = (
     "Sécurité : avant toute intervention, respecter les consignes de sécurité "
     "du constructeur figurant dans la notice."
@@ -109,7 +111,7 @@ class RAGService:
             base_url=settings.ollama_base_url,
             temperature=0.1,
             num_ctx=8192,  # évite que le début du prompt soit tronqué
-            num_predict=800,  # plafonne la longueur de la réponse
+            num_predict=500,  # plafonne la longueur de la réponse
             repeat_penalty=1.15,  # casse les boucles de répétition
         )
         self.generation_template = GENERATION_PROMPT.read_text(encoding="utf-8")
@@ -293,7 +295,20 @@ class RAGService:
 
     def generate(self, question: str, results: list[SearchResult]) -> str:
         prompt = self.generation_template.format(context=self.build_context(results), question=question)
-        text = str(self.llm.invoke(prompt).content).strip()
+        message = self.llm.invoke(prompt)
+        text = str(message.content).strip()
+        truncated = message.response_metadata.get("done_reason") == "length"
+
+        # Boucles de répétition : on ne garde qu'une fois chaque paragraphe.
+        paragraphs, seen = [], set()
+        for paragraph in re.split(r"\n\s*\n", text):
+            key = re.sub(r"\W+", " ", CITATION_RE.sub("", paragraph)).strip().lower()
+            if key and key not in seen:
+                seen.add(key)
+                paragraphs.append(paragraph.strip())
+        if truncated and len(paragraphs) > 1:
+            paragraphs = paragraphs[:-1] + [TRUNCATED_NOTE]  # dernier paragraphe coupé net
+        text = "\n\n".join(paragraphs)
 
         # Nettoyages déterministes des défauts fréquents des petits modèles
         if text.startswith(question.strip()):
@@ -346,6 +361,13 @@ class RAGService:
             answer_text, repaired = self.repair_citations(answer_text, sources)
 
         valid, invalid = self.check_citations(answer_text, sources)
+        for citation in invalid:
+            # Une référence inventée ne doit jamais être présentée comme une source.
+            answer_text = re.sub(
+                re.escape(citation[:-1]).replace(r"\ ", r"\s*").replace(r"p\.", r"p\.?\s*") + r"\]",
+                UNVERIFIED,
+                answer_text,
+            )
         return RAGResponse(
             question=question,
             answer=answer_text,

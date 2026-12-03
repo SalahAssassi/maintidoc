@@ -273,10 +273,11 @@ def make_incident_nodes(
     nodes: list[TextNode] = []
 
     for index, (symptom, rows) in enumerate(by_symptom.items()):
+        # En-tête volontairement court : le nom du document et de l'équipement
+        # sont dans les métadonnées. Les répéter ici rendait ces chunks proches
+        # de TOUTE question citant l'équipement (ex. une question de stockage).
         lines = [
-            f"Tableau de dépannage - {document['titre']}",
-            f"Équipement : {document['equipement']}",
-            f"Symptôme : {symptom}",
+            f"Dépannage - Symptôme : {symptom}",
             "Causes possibles et remèdes :",
         ]
 

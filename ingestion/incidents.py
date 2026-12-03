@@ -25,6 +25,8 @@ import pymupdf
 MARKS = {"✘", "✗", "✕", "×", "x", "X"}  # croix : le symptôme est concerné
 EMPTY = {"-", "–"}                      # tiret : colonne vide
 LETTER_RE = re.compile(r"^[A-Z]$")
+FOOTNOTE_RE = re.compile(r"^(\d{1,2})\)$")            # début de note : "9)"
+FOOTNOTE_REF_RE = re.compile(r"(?<=[^\s\d(])(\d{1,2})\)")  # renvoi collé : "roue.9)"
 
 MIN_HEADER_LETTERS = 4   # en-tête : au moins 4 lettres isolées sur une ligne
 LINE_TOLERANCE = 3.0     # mots à moins de 3 pt d'écart vertical = même ligne
@@ -75,6 +77,25 @@ def _find_legend(lines: list[dict]) -> dict[str, str]:
     return legend
 
 
+def _find_footnotes(lines: list[dict]) -> dict[str, str]:
+    """Notes de bas de page : ligne commençant par '9)' suivie d'un texte."""
+    notes: dict[str, str] = {}
+    for line in lines:
+        words = line["words"]
+        match = FOOTNOTE_RE.match(words[0][4]) if words else None
+        if match and len(words) >= 2:
+            notes[match.group(1)] = " ".join(w[4] for w in words[1:])
+    return notes
+
+
+def _expand_footnotes(text: str, notes: dict[str, str]) -> str:
+    """Remplace un renvoi 'roue.9)' par 'roue. (note : Prendre contact avec le fabricant.)'."""
+    def replace(match: re.Match) -> str:
+        note = notes.get(match.group(1))
+        return f" (note : {note})" if note else ""
+    return FOOTNOTE_REF_RE.sub(replace, text).strip()
+
+
 def _find_header(lines: list[dict]) -> dict | None:
     """En-tête du tableau : position de chaque lettre et début des colonnes Cause / Remède."""
     for line in lines:
@@ -99,6 +120,7 @@ class IncidentTableReader:
     """
 
     _table_legend: dict[str, str] = field(default_factory=dict)
+    _footnotes: dict[str, str] = field(default_factory=dict)
     _previous_page_legend: dict[str, str] = field(default_factory=dict)
     _header: dict | None = None
     _header_page: int | None = None
@@ -107,6 +129,7 @@ class IncidentTableReader:
         """Renvoie les lignes du tableau d'incidents de la page (liste vide sinon)."""
         lines = _group_lines(_split_glued_marks(page.get_text("words")))
         page_legend = _find_legend(lines)
+        self._footnotes.update(_find_footnotes(lines))
 
         header = _find_header(lines)
         if header:
@@ -173,8 +196,8 @@ class IncidentTableReader:
         return [
             {
                 "symptomes": [self._table_legend.get(letter, f"Symptôme {letter}") for letter in row["lettres"]],
-                "cause": " ".join(row["cause"]).strip(),
-                "remede": " ".join(row["remede"]).strip(),
+                "cause": _expand_footnotes(" ".join(row["cause"]), self._footnotes),
+                "remede": _expand_footnotes(" ".join(row["remede"]), self._footnotes),
             }
             for row in rows
             if row["cause"]

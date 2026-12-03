@@ -228,3 +228,7 @@ data/processed/*
 *.pdf
 models/
 .vscode/
+
+# Outils IA locaux
+.agents/
+.claude/
